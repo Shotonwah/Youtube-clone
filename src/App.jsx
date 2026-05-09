@@ -11,13 +11,17 @@ function App() {
   const [isSidebarOpen, setIsSidebarOpen] = useState(true)
   const [searchQuery, setSearchQuery] =  useState('trending')
   const [selectedVideo, setSelectedVideo] = useState(null)
+  const handleSearch = (query) => {
+    setSearchQuery(query)
+    setSelectedVideo(null)
+  }
   return (
     <div className="flex h-screen overflow-hidden bg-white">
       <SideBar isOpen={isSidebarOpen} />
       <div className="flex-1 flex flex-col">
         <div className="fixed top-0 left-0 right-0 z-50 bg-white">
           <Header toggleSidebar={() => setIsSidebarOpen(!isSidebarOpen)}  onSearch={setSearchQuery}/>
-          <NavBar />
+          <NavBar onCategorySelect={handleSearch} />
         </div>
         <div className='flex-1 pt-28 p-4 overflow-y-auto mt-5 pb-16 px-2 sm:px-4 md:px-6'>
             {selectedVideo ? (
@@ -30,16 +34,6 @@ function App() {
               onSelectVideo={setSelectedVideo}/>
             )}
         </div>
-        {/* <div
-          className="
-            flex-1 overflow-y-auto mt-5
-            pt-24
-            pb-16  
-            px-2 sm:px-4 md:px-6
-          "
-        >
-          <Videos />
-        </div> */}
 
       </div>
 

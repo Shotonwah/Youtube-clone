@@ -38,7 +38,9 @@ export default function Videos({ searchQuery, onSelectVideo }) {
         lg:grid-cols-3
         xl:grid-cols-4
       ">
-        {videos.map((video) => (
+        {videos
+        .filter((video) => video.id.videoId)
+        .map((video) => (
           <div
             key={video.id.videoId}
             onClick={() => onSelectVideo(video)}

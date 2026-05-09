@@ -28,13 +28,30 @@ export default function MobileNav() {
 }
 
 function NavItem({ icon, text, active }) {
+  const isPlus = icon === faPlus;
+
   return (
     <div className="flex flex-col items-center text-xs cursor-pointer">
-      <FontAwesomeIcon
-        icon={icon}
-        className={`text-lg ${active ? "text-black" : "text-gray-500"}`}
-      />
-      <span className={active ? "font-semibold" : ""}>{text}</span>
+
+      <div
+        className={`
+          ${isPlus ? "bg-gray-200 rounded-full w-10 h-10 flex items-center justify-center" : ""}
+        `}
+      >
+        <FontAwesomeIcon
+          icon={icon}
+          className={`
+            text-lg
+            ${active ? "text-black" : "text-gray-500"}
+            ${isPlus ? "text-black text-xl" : ""}
+          `}
+        />
+      </div>
+      {text && (
+        <span className={active ? "font-semibold" : ""}>
+          {text}
+        </span>
+      )}
     </div>
-  );
-}
+  )
+};
