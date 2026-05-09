@@ -1,19 +1,20 @@
 import React, { useEffect, useState } from "react";
 
-export default function Videos() {
+export default function Videos({ searchQuery, onSelectVideo }) {
   const [videos, setVideos] = useState([]);
   const [loading, setLoading] = useState(true);
 
-  const API_KEY = "05e9b405a5398b9e5fe7275c40bfbc7f";
-
+  const API_KEY = import.meta.env.VITE_YOUTUBE_API_KEY; 
+  
   useEffect(() => {
     async function fetchVideos() {
+      setLoading(true);
       try {
         const res = await fetch(
-          `https://api.themoviedb.org/3/trending/movie/week?api_key=${API_KEY}`
+          `https://www.googleapis.com/youtube/v3/search?part=snippet&q=${searchQuery}&type=video&maxResults=20&key=${API_KEY}`
         );
         const data = await res.json();
-        setVideos(data.results);
+        setVideos(data.items || []);
       } catch (error) {
         console.error("Error fetching Videos:", error);
       } finally {
@@ -21,7 +22,7 @@ export default function Videos() {
       }
     }
     fetchVideos();
-  }, []);
+  }, [searchQuery]);
 
   if (loading) {
     return <p className="p-4">Loading videos...</p>;
@@ -33,37 +34,39 @@ export default function Videos() {
         grid gap-4
         grid-cols-1
         sm:grid-cols-2
-        md:grid-cols-3
-        lg:grid-cols-4
-        xl:grid-cols-5
+        md:grid-cols-2
+        lg:grid-cols-3
+        xl:grid-cols-4
       ">
-        {videos.map((movie) => (
+        {videos.map((video) => (
           <div
-            key={movie.id}
+            key={video.id.videoId}
+            onClick={() => onSelectVideo(video)}
             className="cursor-pointer hover:scale-105 transition duration-200"
           >
             <div className="w-full aspect-video bg-gray-200 rounded-lg overflow-hidden">
               <img
-                src={`https://image.tmdb.org/t/p/w500${movie.backdrop_path}`}
-                alt={movie.title}
-                className="w-full h-full object-cover"
+              src={video.snippet.thumbnails.medium.url}
+              alt={video.snippet.title}
+              className="w-full rounded-lg"
+            />
+
+            <div className="mt-2 flex gap-2">
+              <img
+                src={video.snippet.thumbnails.default.url}
+                alt=""
+                className="w-8 h-8 rounded-full"
               />
-            </div>
 
-            <div className="flex gap-3 mt-2">
               <div>
-                <h3 className="font-semibold text-sm line-clamp-2">
-                  {movie.title}
+                <h3 className="text-sm font-semibold line-clamp-2">
+                  {video.snippet.title}
                 </h3>
-
-                <p className="text-xs text-gray-600">
-                  Movie Channel
-                </p>
-
                 <p className="text-xs text-gray-500">
-                  {movie.vote_average}M views • {movie.release_date}
+                  {video.snippet.channelTitle}
                 </p>
               </div>
+            </div>
             </div>
           </div>
         ))}

@@ -4,7 +4,8 @@ import {
   faHouse,
   faFilm,
   faTv,
-  faUser
+  faUser,
+  faPlus
 } from "@fortawesome/free-solid-svg-icons";
 
 export default function MobileNav() {
@@ -18,6 +19,7 @@ export default function MobileNav() {
 
       <NavItem icon={faHouse} text="Home" active />
       <NavItem icon={faFilm} text="Shorts" />
+      <NavItem icon={faPlus} />
       <NavItem icon={faTv} text="Subscriptions" />
       <NavItem icon={faUser} text="You" />
 

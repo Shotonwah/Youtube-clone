@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useState } from "react";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import {
   faBell,
@@ -10,7 +10,13 @@ import {
 } from "@fortawesome/free-solid-svg-icons";
 import { faYoutube } from "@fortawesome/free-brands-svg-icons";
 
-export default function Header({ toggleSidebar }) {
+export default function Header({ toggleSidebar, onSearch }) {
+  const [input, setInput] = useState("")
+  const handleSearch = () => {
+    if(input.trim()){
+      onSearch(input);
+    }
+  };
   return (
     <header className="flex items-center justify-between px-4 py-2 shadow-sm">
       <div className="flex items-center gap-4">
@@ -31,8 +37,11 @@ export default function Header({ toggleSidebar }) {
             type="text"
             placeholder="Search"
             className="flex-1 px-4 py-1 outline-none"
+            onKeyDown={(e) => e.key === "Enter" && handleSearch()}
+            value={input}
+            onChange={(e) => setInput(e.target.value)}
           />
-          <button className="px-4 bg-gray-100">
+          <button className="px-4 bg-gray-100" onClick={handleSearch}>
             <FontAwesomeIcon icon={faSearch} />
           </button>
         </div>

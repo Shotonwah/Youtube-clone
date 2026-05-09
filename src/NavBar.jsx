@@ -11,7 +11,7 @@ export default function NavBar() {
   ];
 
   return (
-    <div className="sticky top-[56px] z-40 bg-white">
+    <div className="sticky top-14 z-40 bg-white">
       <div className="flex gap-3 lg:ml-60 sm:ml-0 px-4 py-2 overflow-x-auto scrollbar-hide">
 
         {navigation.map((item) => (
